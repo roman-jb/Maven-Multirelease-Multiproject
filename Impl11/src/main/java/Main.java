@@ -21,10 +21,13 @@ public class Main {
 
         MultireleaseMultimethod mm = new MultireleaseMultimethod();
         String MMResponse = mm.doYourThing();
+        System.out.println("The Multirelease Method returned: " + MMResponse);
 
-        if (Integer.parseInt(MMResponse.substring(4)) <= Integer.parseInt(javaVersion.substring(0, 2))) {
+        if (MMResponse.equals("BASE")) {
+            System.out.println( "??? ATTENTION ??? The BASE version of the Multirelease Method was used.");
+        }
+        else if (Integer.parseInt(MMResponse.substring(4)) <= Integer.parseInt(javaVersion.substring(0, 2))) {
             System.out.println( "SUCCESS! It looks like the correct version of Multirelease Method was used.");
-            System.out.println("The response was: " + MMResponse);
         } else {
             System.out.println( "!!! ERROR !!! Multirelease Method returned an unexpected value: " + MMResponse);
         }
